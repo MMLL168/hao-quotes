@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>覺察・累積・蛻變｜郝旭烈的人生思維導航</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Noto Serif TC"', 'serif'],
+                        sans: ['Roboto', 'sans-serif'],
+                    },
+                    colors: {
+                        'hao-gold': '#D4AF37',
+                        'hao-dark': '#1a202c',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Roboto', sans-serif; }
+        h1, h2, h3, .quote-text { font-family: 'Noto Serif TC', serif; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <header class="bg-hao-dark text-white py-12 px-4 shadow-lg">
+        <div class="max-w-6xl mx-auto text-center">
+            <h1 class="text-3xl md:text-5xl font-bold mb-4 tracking-wider text-hao-gold">覺察・累積・蛻變</h1>
+            <p class="text-xl md:text-2xl text-slate-300 font-light mb-8">郝旭烈的人生思維導航</p>
+            
+            <div id="hero-quote-container" class="bg-white/10 backdrop-blur-md rounded-lg p-6 max-w-3xl mx-auto border border-white/20 relative">
+                <svg class="w-8 h-8 text-hao-gold absolute top-4 left-4 opacity-50" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21L14.017 18C14.017 16.896 14.912 16 16.017 16H19.017C19.569 16 20.017 15.552 20.017 15V9C20.017 8.448 19.569 8 19.017 8H15.017C14.465 8 14.017 8.448 14.017 9V11C14.017 11.552 13.569 12 13.017 12H12.017V5H22.017V15C22.017 18.314 19.331 21 16.017 21H14.017ZM5.01697 21L5.01697 18C5.01697 16.896 5.91197 16 7.01697 16H10.017C10.569 16 11.017 15.552 11.017 15V9C11.017 8.448 10.569 8 10.017 8H6.01697C5.46497 8 5.01697 8.448 5.01697 9V11C5.01697 11.552 4.56897 12 4.01697 12H3.01697V5H13.017V15C13.017 18.314 10.331 21 7.01697 21H5.01697Z"/></svg>
+                <p id="hero-quote" class="text-xl md:text-2xl italic font-medium pt-6 pb-2 px-6">金錢可以越賺越多，時間只會越花越少。</p>
+                <p id="hero-tag" class="text-sm text-hao-gold uppercase tracking-widest text-right mt-2">財富與自由</p>
+                <button onclick="displayRandomHero()" class="absolute top-2 right-2 text-white/50 hover:text-white transition" title="換一句">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 py-12 w-full">
+        
+        <div class="flex flex-wrap justify-center gap-2 mb-10" id="filter-container">
+            <button onclick="filterQuotes('all')" class="filter-btn bg-hao-dark text-white px-4 py-2 rounded-full text-sm font-semibold hover:bg-hao-gold transition shadow">全部</button>
+            <button onclick="filterQuotes('財富與自由')" class="filter-btn bg-white text-slate-600 border border-slate-200 px-4 py-2 rounded-full text-sm font-semibold hover:bg-hao-dark hover:text-white transition">財富與自由</button>
+            <button onclick="filterQuotes('個人成長')" class="filter-btn bg-white text-slate-600 border border-slate-200 px-4 py-2 rounded-full text-sm font-semibold hover:bg-hao-dark hover:text-white transition">個人成長</button>
+            <button onclick="filterQuotes('職場與管理')" class="filter-btn bg-white text-slate-600 border border-slate-200 px-4 py-2 rounded-full text-sm font-semibold hover:bg-hao-dark hover:text-white transition">職場與管理</button>
+            <button onclick="filterQuotes('人生態度')" class="filter-btn bg-white text-slate-600 border border-slate-200 px-4 py-2 rounded-full text-sm font-semibold hover:bg-hao-dark hover:text-white transition">人生態度</button>
+            <button onclick="filterQuotes('核心模型')" class="filter-btn bg-white text-slate-600 border border-slate-200 px-4 py-2 rounded-full text-sm font-semibold hover:bg-hao-dark hover:text-white transition">核心模型</button>
+        </div>
+
+        <div id="quotes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            </div>
+
+    </main>
+
+    <footer class="bg-slate-200 text-slate-600 py-8 text-center text-sm">
+        <p>整理自 郝旭烈 (郝哥) 之著作與演講</p>
+        <p class="mt-2 text-xs text-slate-400">Powered by Marlon & AI</p>
+    </footer>
+
+    <script>
+        // Data Source
+        const quotesData = [
+            { id: 1, category: "財富與自由", text: "金錢可以越賺越多，時間只會越花越少。", note: "時間價值 > 金錢價值" },
+            { id: 2, category: "財富與自由", text: "沒有奇蹟，只有累積。", note: "複利效應、持續性" },
+            { id: 3, category: "財富與自由", text: "退休從來不是一個特定的時間，而是只要能夠做自己想做的事情，就彷彿進入了退休狀態。", note: "心態轉變" },
+            { id: 4, category: "財富與自由", text: "人生最重要的財富，從來不僅是金錢，更是生命當中的分分秒秒。", note: "生命管理" },
+            { id: 5, category: "財富與自由", text: "所有的不知所措，都是美好的探索。", note: "面對未知的態度" },
+            { id: 6, category: "財富與自由", text: "賺錢是為了花錢，花錢也能為了賺錢。", note: "投資自己、資產思維" },
+            { id: 7, category: "個人成長", text: "不是因為厲害才開始，而是因為開始才厲害。", note: "行動力" },
+            { id: 8, category: "個人成長", text: "從來不缺改變，缺的只是看見。", note: "覺察力" },
+            { id: 9, category: "個人成長", text: "改變不是選擇題，而是人生的必修課。", note: "適應力" },
+            { id: 10, category: "個人成長", text: "想法會改變做法，做法也改變想法。心態會決定姿態，姿態也決定心態。", note: "身心交互影響" },
+            { id: 11, category: "個人成長", text: "從不習慣到習慣，是成長；從習慣到不習慣，是突破。", note: "跨出舒適圈" },
+            { id: 12, category: "個人成長", text: "只有嘗試，才能帶來見識；有了見識，才能具備膽識。", note: "經驗值累積" },
+            { id: 13, category: "職場與管理", text: "講重點！", note: "高效溝通" },
+            { id: 14, category: "職場與管理", text: "我們不是要激勵他人，而是協助他自我激勵。", note: "領導力本質" },
+            { id: 15, category: "職場與管理", text: "人脈從來不是你認識多少人，而是你幫助多少人。", note: "利他思維" },
+            { id: 16, category: "職場與管理", text: "不要只看結果，要看看是什麼樣的原因得到了這個結果。", note: "深度洞察" },
+            { id: 17, category: "職場與管理", text: "天生我材必有用，就算沒用也有用。別管被人說沒用，你說有用就有用。", note: "自我價值" },
+            { id: 18, category: "人生態度", text: "人生之所以有意義，從來不是做了多少事，而是我們「主動」做了多少事。", note: "主動性" },
+            { id: 19, category: "人生態度", text: "若過程本身就是結果，那隨時都在開花結果。", note: "活在當下" },
+            { id: 20, category: "人生態度", text: "幸福不是消失不見，幸福只是忘了看見。", note: "感恩與轉念" },
+            { id: 21, category: "人生態度", text: "如果樹能接受落葉，人更該學會放下。", note: "斷捨離" },
+            { id: 22, category: "核心模型", text: "三察：覺察、觀察、洞察", note: "財富與心智修煉" },
+            { id: 23, category: "核心模型", text: "三為：認為、作為、成為", note: "夢想實現路徑" },
+            { id: 24, category: "核心模型", text: "三變：改變、應變、蛻變", note: "面對環境策略" }
+        ];
+
+        // Init
+        document.addEventListener('DOMContentLoaded', () => {
+            renderQuotes('all');
+            displayRandomHero();
+        });
+
+        // Render Cards
+        function renderQuotes(category) {
+            const grid = document.getElementById('quotes-grid');
+            grid.innerHTML = '';
+            
+            const filtered = category === 'all' 
+                ? quotesData 
+                : quotesData.filter(q => q.category === category);
+
+            filtered.forEach(quote => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-xl p-6 shadow-sm border border-slate-100 card-hover transition duration-300 flex flex-col justify-between fade-in';
+                card.innerHTML = `
+                    <div>
+                        <span class="text-xs font-bold text-hao-gold uppercase tracking-wider mb-2 block">${quote.category}</span>
+                        <p class="text-lg text-slate-800 font-serif leading-relaxed mb-4">"${quote.text}"</p>
+                    </div>
+                    <div class="flex items-center justify-between mt-4 pt-4 border-t border-slate-100">
+                        <span class="text-xs text-slate-400 font-mono">#${quote.note}</span>
+                        <button onclick="copyText('${quote.text}')" class="text-slate-400 hover:text-hao-gold transition" title="複製金句">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                            </svg>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            // Update Active Filter Style
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.innerText === category || (category === 'all' && btn.innerText === '全部')) {
+                    btn.classList.remove('bg-white', 'text-slate-600');
+                    btn.classList.add('bg-hao-dark', 'text-white');
+                } else {
+                    btn.classList.add('bg-white', 'text-slate-600');
+                    btn.classList.remove('bg-hao-dark', 'text-white');
+                }
+            });
+        }
+
+        // Hero Random Quote
+        function displayRandomHero() {
+            const random = quotesData[Math.floor(Math.random() * quotesData.length)];
+            const heroText = document.getElementById('hero-quote');
+            const heroTag = document.getElementById('hero-tag');
+            
+            // Simple fade effect
+            heroText.style.opacity = 0;
+            heroTag.style.opacity = 0;
+            
+            setTimeout(() => {
+                heroText.innerText = random.text;
+                heroTag.innerText = random.category;
+                heroText.style.opacity = 1;
+                heroTag.style.opacity = 1;
+            }, 200);
+        }
+
+        // Copy to Clipboard
+        function copyText(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                // You could add a toast notification here
+                alert('已複製：' + text);
+            });
+        }
+    </script>
+</body>
+</html>
