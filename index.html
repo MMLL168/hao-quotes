@@ -51,12 +51,30 @@
     <main class="flex-grow max-w-7xl mx-auto px-4 py-12 w-full">
         
         <div class="flex flex-wrap justify-center gap-2 mb-10" id="filter-container">
-            <button onclick="filterQuotes('all')" class="filter-btn bg-hao-dark text-white px-4 py-2 rounded-full text-sm font-semibold hover:bg-hao-gold transition shadow">全部</button>
-            <button onclick="filterQuotes('財富與自由')" class="filter-btn bg-white text-slate-600 border border-slate-200 px-4 py-2 rounded-full text-sm font-semibold hover:bg-hao-dark hover:text-white transition">財富與自由</button>
-            <button onclick="filterQuotes('個人成長')" class="filter-btn bg-white text-slate-600 border border-slate-200 px-4 py-2 rounded-full text-sm font-semibold hover:bg-hao-dark hover:text-white transition">個人成長</button>
-            <button onclick="filterQuotes('職場與管理')" class="filter-btn bg-white text-slate-600 border border-slate-200 px-4 py-2 rounded-full text-sm font-semibold hover:bg-hao-dark hover:text-white transition">職場與管理</button>
-            <button onclick="filterQuotes('人生態度')" class="filter-btn bg-white text-slate-600 border border-slate-200 px-4 py-2 rounded-full text-sm font-semibold hover:bg-hao-dark hover:text-white transition">人生態度</button>
-            <button onclick="filterQuotes('核心模型')" class="filter-btn bg-white text-slate-600 border border-slate-200 px-4 py-2 rounded-full text-sm font-semibold hover:bg-hao-dark hover:text-white transition">核心模型</button>
+            <button onclick="renderQuotes('all')" data-category="all" 
+                class="filter-btn bg-hao-dark text-white px-4 py-2 rounded-full text-sm font-semibold hover:bg-hao-gold transition shadow">
+                全部
+            </button>
+            <button onclick="renderQuotes('財富與自由')" data-category="財富與自由" 
+                class="filter-btn bg-white text-slate-600 border border-slate-200 px-4 py-2 rounded-full text-sm font-semibold hover:bg-hao-dark hover:text-white transition">
+                財富與自由
+            </button>
+            <button onclick="renderQuotes('個人成長')" data-category="個人成長" 
+                class="filter-btn bg-white text-slate-600 border border-slate-200 px-4 py-2 rounded-full text-sm font-semibold hover:bg-hao-dark hover:text-white transition">
+                個人成長
+            </button>
+            <button onclick="renderQuotes('職場與管理')" data-category="職場與管理" 
+                class="filter-btn bg-white text-slate-600 border border-slate-200 px-4 py-2 rounded-full text-sm font-semibold hover:bg-hao-dark hover:text-white transition">
+                職場與管理
+            </button>
+            <button onclick="renderQuotes('人生態度')" data-category="人生態度" 
+                class="filter-btn bg-white text-slate-600 border border-slate-200 px-4 py-2 rounded-full text-sm font-semibold hover:bg-hao-dark hover:text-white transition">
+                人生態度
+            </button>
+            <button onclick="renderQuotes('核心模型')" data-category="核心模型" 
+                class="filter-btn bg-white text-slate-600 border border-slate-200 px-4 py-2 rounded-full text-sm font-semibold hover:bg-hao-dark hover:text-white transition">
+                核心模型
+            </button>
         </div>
 
         <div id="quotes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -104,42 +122,52 @@
             displayRandomHero();
         });
 
-        // Render Cards
+        // Render Cards (Fixed Version using data-category)
         function renderQuotes(category) {
             const grid = document.getElementById('quotes-grid');
-            grid.innerHTML = '';
+            grid.innerHTML = ''; // 清空現有卡片
             
+            // 1. 篩選資料
             const filtered = category === 'all' 
                 ? quotesData 
                 : quotesData.filter(q => q.category === category);
 
-            filtered.forEach(quote => {
-                const card = document.createElement('div');
-                card.className = 'bg-white rounded-xl p-6 shadow-sm border border-slate-100 card-hover transition duration-300 flex flex-col justify-between fade-in';
-                card.innerHTML = `
-                    <div>
-                        <span class="text-xs font-bold text-hao-gold uppercase tracking-wider mb-2 block">${quote.category}</span>
-                        <p class="text-lg text-slate-800 font-serif leading-relaxed mb-4">"${quote.text}"</p>
-                    </div>
-                    <div class="flex items-center justify-between mt-4 pt-4 border-t border-slate-100">
-                        <span class="text-xs text-slate-400 font-mono">#${quote.note}</span>
-                        <button onclick="copyText('${quote.text}')" class="text-slate-400 hover:text-hao-gold transition" title="複製金句">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
-                            </svg>
-                        </button>
-                    </div>
-                `;
-                grid.appendChild(card);
-            });
+            // 2. 產生卡片
+            if (filtered.length === 0) {
+                grid.innerHTML = '<p class="text-center col-span-full text-slate-400">目前沒有此分類的金句</p>';
+            } else {
+                filtered.forEach(quote => {
+                    const card = document.createElement('div');
+                    card.className = 'bg-white rounded-xl p-6 shadow-sm border border-slate-100 card-hover transition duration-300 flex flex-col justify-between fade-in';
+                    card.innerHTML = `
+                        <div>
+                            <span class="text-xs font-bold text-hao-gold uppercase tracking-wider mb-2 block">${quote.category}</span>
+                            <p class="text-lg text-slate-800 font-serif leading-relaxed mb-4">"${quote.text}"</p>
+                        </div>
+                        <div class="flex items-center justify-between mt-4 pt-4 border-t border-slate-100">
+                            <span class="text-xs text-slate-400 font-mono">#${quote.note}</span>
+                            <button onclick="copyText('${quote.text}')" class="text-slate-400 hover:text-hao-gold transition" title="複製金句">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                                </svg>
+                            </button>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+            }
 
-            // Update Active Filter Style
+            // 3. 更新按鈕樣式 (使用 data-category 比對，解決文字不匹配問題)
             document.querySelectorAll('.filter-btn').forEach(btn => {
-                if (btn.innerText === category || (category === 'all' && btn.innerText === '全部')) {
-                    btn.classList.remove('bg-white', 'text-slate-600');
+                const btnCat = btn.getAttribute('data-category');
+                
+                if (btnCat === category) {
+                    // 選中狀態：黑底白字
+                    btn.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-200');
                     btn.classList.add('bg-hao-dark', 'text-white');
                 } else {
-                    btn.classList.add('bg-white', 'text-slate-600');
+                    // 未選中狀態：白底灰字
+                    btn.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-200');
                     btn.classList.remove('bg-hao-dark', 'text-white');
                 }
             });
@@ -166,7 +194,6 @@
         // Copy to Clipboard
         function copyText(text) {
             navigator.clipboard.writeText(text).then(() => {
-                // You could add a toast notification here
                 alert('已複製：' + text);
             });
         }
